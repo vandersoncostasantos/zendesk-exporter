@@ -1,0 +1,37 @@
+{
+  "name": "zendesk-exporter",
+  "version": "1.0.0",
+  "description": "Export Zendesk users to CSV using TypeScript and Bun",
+  "module": "src/index.ts",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "start": "bun run src/index.ts",
+    "cli": "bun run src/index.ts",
+    "dev": "bun --watch src/index.ts",
+    "build:linux": "bun build --compile --target=bun-linux-x64-baseline src/index.ts --outfile dist/zendesk-exporter-linux-x64",
+    "build:windows": "bun build --compile --target=bun-windows-x64-baseline src/index.ts --outfile dist/zendesk-exporter-windows-x64",
+    "build:darwin:arm64": "bun build --compile --target=bun-darwin-arm64 src/index.ts --outfile dist/zendesk-exporter-darwin-arm64",
+    "build:darwin:x64": "bun build --compile --target=bun-darwin-x64-baseline src/index.ts --outfile dist/zendesk-exporter-darwin-x64",
+    "build:all": "bun run build:linux && bun run build:windows && bun run build:darwin:arm64 && bun run build:darwin:x64",
+    "test": "vitest",
+    "test:ui": "vitest --ui",
+    "test:coverage": "vitest --coverage",
+    "test:run": "vitest run",
+    "type-check": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/bun": "latest",
+    "@vitest/coverage-v8": "^5.1.2",
+    "@vitest/ui": "^5.1.2",
+    "vitest": "^5.1.2"
+  },
+  "peerDependencies": {
+    "typescript": "^5"
+  },
+  "dependencies": {
+    "commander": "^14.0.3",
+    "dotenv": "^17.2.3",
+    "fast-csv": "^5.0.5"
+  }
+}
